@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Automatic Question Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Automatic Question Generator</h1>
+        <p>Generate questions from your study text using NLP</p>
+
+        <form method="POST">
+            <label>Enter your text:</label>
+            <textarea name="text" placeholder="Paste your paragraph here..." required></textarea>
+
+            <label>Enter the answer:</label>
+            <input type="text" name="answer" placeholder="Enter the answer" required>
+
+            <button type="submit">Generate Question</button>
+        </form>
+
+        {% if questions %}
+            <h2>Generated Questions</h2>
+            {% for question in questions %}
+                <div class="question">{{ question }}</div>
+            {% endfor %}
+        {% endif %}
+    </div>
+
+</body>
+</html>

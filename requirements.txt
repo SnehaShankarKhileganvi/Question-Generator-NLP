@@ -1,0 +1,5 @@
+flask
+gunicorn
+torch
+transformers==4.57.3
+sentencepiece
